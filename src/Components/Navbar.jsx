@@ -1,0 +1,144 @@
+import { useState } from "react";
+import { ChevronDown, Menu, X } from "lucide-react";
+ 
+const links = [
+  { label: "Home", href: "/home" },
+  { label: "Contact", href: "/contact" },
+  { label: "About US", href: "/about" },
+];
+ 
+const languages = ["EN", "FR"];
+ 
+const Navbar = () => {
+  const [open, setOpen] = useState(false);
+  const [lang, setLang] = useState("EN");
+ 
+  const linkCls = "text-sm font-medium text-white transition-opacity hover:opacity-80";
+ 
+  return (
+    <header className="fixed top-0 left-0 z-50 w-full">
+
+      {/* ---------- background ---------- */}
+      <div className="absolute inset-0 overflow-hidden">
+
+        {/* cream layer (desktop only) */}
+        <div className="absolute left-0 top-0 hidden h-screen w-full bg-linear-to-br from-[#FFF5F2] via-[#FFF2EA]
+        to-[#FEE9BF] lg:block" />
+
+        {/* orange layer with the slanted edge */}
+        <div className="absolute left-0 top-0 h-screen w-full bg-linear-to-br from-[#F34B0F] to-[#F24405] 
+        lg:[clip-path:polygon(0_0,69%_0,calc(69%_-_78vh)_300vh,0_300vh)]" />
+      </div>
+ 
+      {/* ---------- bar content ---------- */}
+      <nav className="relative z-10 flex items-center justify-between px-5 py-4 md:px-10 lg:px-24">
+
+        {/* logo */}
+        <a href="/home" className="flex items-center gap-2">
+          <img src="/Logo.png" alt="logo" className="w-32 md:w-36" />
+        </a>
+ 
+        {/* desktop links */}
+        <div className="hidden items-center gap-8 lg:flex">
+          <a href="/home" className={linkCls}>
+            Home
+          </a>
+ 
+          {/* Learn dropdown (opens on hover) */}
+          <div className="group relative">
+            <a href="/learn" className={`${linkCls} flex items-center gap-1`}>
+              Learn
+              <ChevronDown size={14} className="transition-transform group-hover:rotate-180" />
+            </a>
+          </div>
+ 
+          {links.slice(1).map((l) => (
+            <a key={l.label} href={l.href} className={linkCls}>
+              {l.label}
+            </a>
+          ))}
+
+          <div className="group relative">
+            <a href="/faq" className={`${linkCls} flex items-center gap-1 lg:text-gray-700 xl:text-white`}>
+              Faq
+            </a>
+          </div>
+        </div>
+ 
+        {/* language dropdown, sits on the cream side (desktop) */}
+        <div className="group relative hidden lg:block">
+          <button className="flex items-center gap-1 text-sm font-medium text-gray-800">
+            {lang}
+            <ChevronDown size={14} className="transition-transform group-hover:rotate-180" />
+          </button>
+          <ul className="invisible absolute right-0 top-full mt-3 w-20 rounded-xl bg-white p-2 opacity-0 shadow-lg 
+          transition-all duration-200 group-hover:visible group-hover:opacity-100">
+            {languages.map((l) => (
+              <li key={l}>
+                <button onClick={() => setLang(l)} className={`w-full rounded-lg px-3 py-2 text-left text-sm 
+                hover:bg-orange-50 ${
+                    lang === l ? "font-semibold text-[#F24405]" : "text-gray-700"
+                }`}>
+                  {l}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+ 
+        {/* hamburger (phones + iPad) */}
+        <button onClick={() => setOpen(!open)} className="text-white lg:hidden" aria-label="Toggle menu"
+        aria-expanded={open}>
+          {open ? <X size={30} /> : <Menu size={30} />}
+        </button>
+      </nav>
+ 
+      {/* ---------- mobile menu ---------- */}
+      <div className={`relative z-10 overflow-hidden bg-[#F24405] transition-all duration-300 ease-in-out lg:hidden ${
+          open ? "max-h-[32rem] opacity-100" : "max-h-0 opacity-0"
+        }`}>
+        <ul className="flex flex-col px-5 pb-6 md:px-10">
+          <li>
+            <a href="/home" onClick={() => setOpen(false)} className="block py-3 text-base font-medium text-white">
+              Home
+            </a>
+          </li>
+ 
+          {/* Learn items listed directly on mobile */}
+          <li className="py-3">
+            <a href="/learn" className="text-base font-medium text-white">
+              Learn
+            </a>
+          </li>
+ 
+          {links.slice(1).map((l) => (
+            <li key={l.label}>
+              <a href={l.href} onClick={() => setOpen(false)} className="block py-3 text-base font-medium text-white">
+                {l.label}
+              </a>
+            </li>
+          ))}
+ 
+          <div className="group relative py-3">
+            <a href="/faq" className={`${linkCls} flex items-center gap-1 lg:text-gray-700 xl:text-white`}>
+              Faq
+            </a>
+          </div>
+          
+          {/* language picker */}
+          <li className="mt-3 flex gap-3">
+            {languages.map((l) => (
+              <button key={l} onClick={() => setLang(l)} className={`rounded-full px-4 py-1.5 text-sm font-medium ${
+                  lang === l ? "bg-white text-[#F24405]" : "bg-white/20 text-white"
+              }`}>
+                {l}
+              </button>
+            ))}
+          </li>
+        </ul>
+      </div>
+    </header>
+  );
+};
+ 
+export default Navbar;

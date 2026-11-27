@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (min-width: 1024px) {
+  .split-edge {
+    clip-path: polygon(0 0, 69% 0, calc(69% - 78vh) 300vh, 0 300vh);
+  }
+}
