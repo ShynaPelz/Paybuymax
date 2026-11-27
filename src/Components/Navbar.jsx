@@ -100,30 +100,30 @@ const Navbar = () => {
         }`}>
         <ul className="flex flex-col px-5 pb-6 md:px-10">
           <li>
-            <a href="/home" onClick={() => setOpen(false)} className="block py-3 text-base font-medium text-white">
+            <Link to="/home" onClick={() => setOpen(false)} className="block py-3 text-base font-medium text-white">
               Home
-            </a>
+            </Link>
           </li>
  
           {/* Learn items listed directly on mobile */}
           <li className="py-3">
-            <a href="/learn" className="text-base font-medium text-white">
+            <Link to="/learn" className="text-base font-medium text-white">
               Learn
-            </a>
+            </Link>
           </li>
  
           {links.slice(1).map((l) => (
             <li key={l.label}>
-              <a href={l.href} onClick={() => setOpen(false)} className="block py-3 text-base font-medium text-white">
+              <Link to={l.to} onClick={() => setOpen(false)} className="block py-3 text-base font-medium text-white">
                 {l.label}
-              </a>
+              </Link>
             </li>
           ))}
  
           <div className="group relative py-3">
-            <a href="/faq" className={`${linkCls} flex items-center gap-1 lg:text-gray-700 xl:text-white`}>
+            <Link to="/faq" className={`${linkCls} flex items-center gap-1 lg:text-gray-700 xl:text-white`}>
               Faq
-            </a>
+            </Link>
           </div>
           
           {/* language picker */}
