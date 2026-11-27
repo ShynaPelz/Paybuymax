@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
+import { Link } from "react-router-dom";
  
 const links = [
-  { label: "Home", href: "/home" },
-  { label: "Contact", href: "/contact" },
-  { label: "About US", href: "/about" },
+  { label: "Home", to: "/home" },
+  { label: "Contact", to: "/contact" },
+  { label: "About US", to: "/about" },
 ];
  
 const languages = ["EN", "FR"];
@@ -34,34 +35,34 @@ const Navbar = () => {
       <nav className="relative z-10 flex items-center justify-between px-5 py-4 md:px-10 lg:px-24">
 
         {/* logo */}
-        <a href="/home" className="flex items-center gap-2">
+        <Link to="/home" className="flex items-center gap-2">
           <img src="/Logo.png" alt="logo" className="w-32 md:w-36" />
-        </a>
+        </Link>
  
         {/* desktop links */}
         <div className="hidden items-center gap-8 lg:flex">
-          <a href="/home" className={linkCls}>
+          <Link to="/home" className={linkCls}>
             Home
-          </a>
+          </Link>
  
           {/* Learn dropdown (opens on hover) */}
           <div className="group relative">
-            <a href="/learn" className={`${linkCls} flex items-center gap-1`}>
+            <Link to="/learn" className={`${linkCls} flex items-center gap-1`}>
               Learn
               <ChevronDown size={14} className="transition-transform group-hover:rotate-180" />
-            </a>
+            </Link>
           </div>
  
           {links.slice(1).map((l) => (
-            <a key={l.label} href={l.href} className={linkCls}>
+            <Link key={l.label} to={l.to} className={linkCls}>
               {l.label}
-            </a>
+            </Link>
           ))}
 
           <div className="group relative">
-            <a href="/faq" className={`${linkCls} flex items-center gap-1 lg:text-gray-700 xl:text-white`}>
+            <Link to="/faq" className={`${linkCls} flex items-center gap-1 lg:text-gray-700 xl:text-white`}>
               Faq
-            </a>
+            </Link>
           </div>
         </div>
  
