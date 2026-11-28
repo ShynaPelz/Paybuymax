@@ -62,7 +62,7 @@ const Contact2 = () => {
   // RENDER
   // ---------------------------------------------------------------
   return (
-    <section id="contact" className="bg-[#FFFAF8] px-5 py-16 md:px-10 lg:px-16">
+    <section id="contact" className="bg-[#FFFAF8] px-5 py-16 md:px-10 lg:px-16 overflow-hidden">
       <div className="mx-auto grid max-w-5xl gap-10 lg:grid-cols-[2.2fr_1fr]">
 
         {/* ===== Left: form ===== */}

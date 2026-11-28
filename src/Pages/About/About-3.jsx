@@ -9,8 +9,8 @@ const images = {
 
 const About3 = () => {
     return ( 
-        <div className="bg-[#FFFAF8] grid md:grid-cols-2 items-center pt-20 gap-10 xl:gap-60 px-5 
-        md:px-10 lg:px-24">
+        <section className="bg-[#FFFAF8] grid md:grid-cols-2 items-center pt-20 gap-10 xl:gap-60 px-5 
+        md:px-10 lg:px-24 overflow-hidden">
             <div data-aos="fade-left" data-aos-delay="100">
                 <div className="relative aspect-square w-full max-w-sm">
 
@@ -43,7 +43,7 @@ const About3 = () => {
                     Paybuymax is into trading of cryptocurrency, giftcards and electronic assets.
                 </p>
             </div>
-        </div>
+        </section>
     );
 }
  

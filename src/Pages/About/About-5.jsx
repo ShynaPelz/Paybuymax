@@ -45,7 +45,7 @@ const About5 = () => {
   ];
   
   return ( 
-    <section className="bg-[#FFFAF8] pt-14 pb-14 px-5 md:px-10 lg:px-24">
+    <section className="bg-[#FFFAF8] pt-14 pb-14 px-5 md:px-10 lg:px-24 overflow-hidden">
       <h1 data-aos="fade-up" className="text-2xl font-semibold text-center 
       text-[#4A4A4A]">
           Mission, Vission & Core Values

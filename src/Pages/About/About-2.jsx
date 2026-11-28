@@ -5,8 +5,8 @@ const image = {
 
 const About2 = () => {
     return ( 
-        <div className="bg-[#FFFAF8] grid md:grid-cols-2 items-center gap-12 md:gap-0 xl:gap-64 pt-16 px-5 md:px-10 
-        lg:px-24">
+        <section className="bg-[#FFFAF8] grid md:grid-cols-2 items-center gap-12 md:gap-0 xl:gap-64 pt-16 px-5 md:px-10 
+        lg:px-24 overflow-hidden">
             <div data-aos="fade-left" data-aos-delay="100" className="">
                 <h1 className="text-xs font-medium uppercase tracking-wide text-[#F24405]">
                     ABOUT US
@@ -50,7 +50,7 @@ const About2 = () => {
                     md:w-[100%] rounded-sm object-cover" />
                 </div>
             </div>
-        </div>
+        </section>
     );
 }
  

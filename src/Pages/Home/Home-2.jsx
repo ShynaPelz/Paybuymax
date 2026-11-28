@@ -1,6 +1,6 @@
 const Home2 = () => {
     return ( 
-        <div className="grid md:grid-cols-2 items-center bg-[#FFFAF8] pt-14 px-5 md:px-10 lg:px-24">
+        <section className="grid md:grid-cols-2 items-center bg-[#FFFAF8] pt-14 px-5 md:px-10 lg:px-24">
             <div data-aos="zoom-in" data-aos-delay="100">
                 <img src="/Home-2_img.png" alt="img" className="lg:w-110" />
             </div>  
@@ -27,7 +27,7 @@ const Home2 = () => {
                     About US
                 </a>
             </div>
-        </div>
+        </section>
      );
 }
  

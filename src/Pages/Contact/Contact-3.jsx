@@ -31,7 +31,7 @@ const Map = () => {
   // RENDER
   // ---------------------------------------------------------------
   return (
-    <section id="map" className="bg-[#FFFAF8] pt-5 px-5 pb-16 md:px-10 lg:px-16">
+    <section id="map" className="bg-[#FFFAF8] pt-5 px-5 pb-16 md:px-10 lg:px-16 overflow-hidden">
       <div data-aos="zoom-in" className="relative mx-auto h-80 max-w-5xl overflow-hidden rounded-xl shadow-lg md:h-96">
 
         {/* the map itself: drag, zoom and click pins all work natively */}

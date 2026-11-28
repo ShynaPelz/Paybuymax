@@ -42,8 +42,8 @@ const About4 = () => {
   ];
 
   return ( 
-    <div className="bg-[#FFFAF8] grid md:grid-cols-2 items-center gap-10 xl:gap-64 pt-16 px-5
-    md:px-10 lg:px-24">
+    <section className="bg-[#FFFAF8] grid md:grid-cols-2 items-center gap-10 xl:gap-64 pt-16 px-5
+    md:px-10 lg:px-24 overflow-hidden">
         <div data-aos="fade-left" data-aos-delay="100" className="order-2 md:order-1">
           <h1 className="text-xs font-medium uppercase tracking-wide text-[#F24405]">
               WHY TRADE WITH US 
@@ -85,7 +85,7 @@ const About4 = () => {
             ))}
           </div>
         </div>
-      </div>
+      </section>
   );
 }
  

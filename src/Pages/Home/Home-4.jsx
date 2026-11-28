@@ -1,6 +1,6 @@
 const Home4 = () => {
     return ( 
-        <div className="bg-[#FFE4DA] pt-16 px-5 md:px-10 lg:px-24">
+        <section className="bg-[#FFE4DA] pt-16 px-5 md:px-10 lg:px-24">
             <h1 data-aos="fade-up" data-aos-delay="100" className="text-center text-[#4A4A4A] text-2xl font-semibold">
                 Gift Cards & Electronic Assets
             </h1>
@@ -27,7 +27,7 @@ const Home4 = () => {
                     <img src="/Home-4_img-12.png" alt="logo" />
                 </div>
             </div>
-        </div>
+        </section>
      );
 }
  

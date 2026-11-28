@@ -1,6 +1,6 @@
 const Home3 = () => {
     return ( 
-        <div className="bg-[#FFFAF8] pt-24 md:pt-20 pb-14 px-5 md:px-10 lg:px-36">
+        <section className="bg-[#FFFAF8] pt-24 md:pt-20 pb-14 px-5 md:px-10 lg:px-36">
             <div className="text-center">
                 <h1 data-aos="fade-up" data-aos-delay="100" className="text-xs font-medium uppercase tracking-wide 
                 text-[#F24405]">
@@ -82,7 +82,7 @@ const Home3 = () => {
                     </p>
                 </div>
             </div>
-        </div>
+        </section>
      );
 }
  

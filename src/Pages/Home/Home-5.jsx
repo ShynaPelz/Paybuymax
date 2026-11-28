@@ -1,6 +1,6 @@
 const Home5 = () => {
     return ( 
-        <div className="bg-[#FFFAF8] text-center pt-14 md:pt-16 md:pb-14 lg:pb-0">
+        <section className="bg-[#FFFAF8] text-center pt-14 md:pt-16 md:pb-14 lg:pb-0">
             <h1 data-aos="fade-up" data-aos-delay="100" className="text-2xl font-semibold ">
                 Start Trading Today!
             </h1>
@@ -17,7 +17,7 @@ const Home5 = () => {
             <div data-aos="zoom-in" className="flex justify-center mt-8 lg:pb-12">
                 <img src="Home-5_img.png" alt="img" className="w-110" />
             </div>
-        </div>
+        </section>
      );
 }
  

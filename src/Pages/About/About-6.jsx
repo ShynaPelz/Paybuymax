@@ -10,7 +10,7 @@ const About6 = () => {
   };
 
   return (
-    <section data-aos="zoom-in" className=" px-5 py-12 text-center md:px-10 lg:px-16">
+    <section data-aos="zoom-in" className=" px-5 py-12 text-center md:px-10 lg:px-16 overflow-x-hidden">
       <p className="text-xs font-medium uppercase tracking-wide text-[#F24405]">
         Sign up for free.
       </p>

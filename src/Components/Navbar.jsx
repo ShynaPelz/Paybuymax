@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { Link } from "react-router-dom";
  
@@ -13,11 +13,31 @@ const languages = ["EN", "FR"];
 const Navbar = () => {
   const [open, setOpen] = useState(false);
   const [lang, setLang] = useState("EN");
+  const headerRef = useRef(null);
+
+  // close the mobile menu when you click/tap anywhere outside the navbar
+  useEffect(() => {
+    if (!open) return; // only listen while the menu is open
+
+    const handleOutside = (e) => {
+      if (headerRef.current && !headerRef.current.contains(e.target)) {
+        setOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleOutside);
+    document.addEventListener("touchstart", handleOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("touchstart", handleOutside);
+    };
+  }, [open]);
  
   const linkCls = "text-sm font-medium text-white transition-opacity hover:opacity-80";
  
   return (
-    <header className="fixed top-0 left-0 z-50 w-full">
+    <header ref={headerRef} className="fixed top-0 left-0 z-50 w-full">
 
       {/* ---------- background ---------- */}
       <div className="absolute inset-0 overflow-hidden">
@@ -100,29 +120,32 @@ const Navbar = () => {
         }`}>
         <ul className="flex flex-col px-5 pb-6 md:px-10">
           <li>
-            <Link to="/home" onClick={() => setOpen(false)} className="block py-3 text-base font-medium text-white">
+            <Link to="/home" onClick={() => { setOpen(false); window.scrollTo(0, 0); }} className="block py-3 text-base
+            font-medium text-white">
               Home
             </Link>
           </li>
  
           {/* Learn items listed directly on mobile */}
           <li className="py-3">
-            <Link to="/learn" onClick={() => setOpen(false)} className="text-base font-medium text-white">
+            <Link to="/learn" onClick={() => { setOpen(false); window.scrollTo(0, 0);}} className="text-base font-medium
+            text-white">
               Learn
             </Link>
           </li>
  
           {links.slice(1).map((l) => (
             <li key={l.label}>
-              <Link to={l.to} onClick={() => setOpen(false)} className="block py-3 text-base font-medium text-white">
+              <Link to={l.to} onClick={() => { setOpen(false); window.scrollTo(0, 0); }} className="block py-3 text-base
+              font-medium text-white">
                 {l.label}
               </Link>
             </li>
           ))}
  
           <div className="group relative py-3">
-            <Link to="/faq" onClick={() => setOpen(false)} className={`${linkCls} flex items-center gap-1 
-            lg:text-gray-700 xl:text-white`}>
+            <Link to="/faq" onClick={() => { setOpen(false); window.scrollTo(0, 0); }} className={`${linkCls} flex 
+            items-center gap-1 lg:text-gray-700 xl:text-white`}>
               Faq
             </Link>
           </div>
