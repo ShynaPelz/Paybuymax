@@ -107,7 +107,7 @@ const Navbar = () => {
  
           {/* Learn items listed directly on mobile */}
           <li className="py-3">
-            <Link to="/learn" className="text-base font-medium text-white">
+            <Link to="/learn" onClick={() => setOpen(false)} className="text-base font-medium text-white">
               Learn
             </Link>
           </li>
@@ -121,7 +121,8 @@ const Navbar = () => {
           ))}
  
           <div className="group relative py-3">
-            <Link to="/faq" className={`${linkCls} flex items-center gap-1 lg:text-gray-700 xl:text-white`}>
+            <Link to="/faq" onClick={() => setOpen(false)} className={`${linkCls} flex items-center gap-1 
+            lg:text-gray-700 xl:text-white`}>
               Faq
             </Link>
           </div>
